@@ -1,0 +1,23 @@
+package com.tailormade.tailor.mixins;
+
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.world.entity.EquipmentSlot;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import static com.tailormade.tailor.utils.GeneralService.hasTailored;
+
+@Mixin(PlayerRenderer.class)
+public abstract class PlayerRendererMixin {
+    @Inject(method = "setModelProperties", at = @At("TAIL"))
+    private void tailormade$hideOverlay(AbstractClientPlayer player, CallbackInfo ci) {
+        PlayerModel<AbstractClientPlayer> m = ((PlayerRenderer)(Object)this).getModel();
+//        if (hasTailored(player, EquipmentSlot.HEAD))  m.hat.visible = false;
+        if (hasTailored(player, EquipmentSlot.CHEST)) { m.jacket.visible = false; m.leftSleeve.visible = false; m.rightSleeve.visible = false; }
+        if (hasTailored(player, EquipmentSlot.LEGS))  { m.leftPants.visible = false; m.rightPants.visible = false; }
+    }
+}
