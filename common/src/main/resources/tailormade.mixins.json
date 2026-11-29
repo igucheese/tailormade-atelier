@@ -3,7 +3,8 @@
   "minVersion": "0.8",
   "package": "com.tailormade.tailor.mixins",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
+  "mixins": [],
+  "client": [
     "PlayerRendererMixin"
   ],
   "injectors": {

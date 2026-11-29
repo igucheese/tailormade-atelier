@@ -43,6 +43,7 @@ public class TailorHumanoidArmorLayer<T extends LivingEntity, M extends Humanoid
             float netHeadYaw,
             float headPitch
     ) {
+        if (MannequinStylePreviewHelper.isHideArmor() || MannequinStylePreviewHelper.isHideVanillaArmor()) return;
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             A model = (A)(slot == EquipmentSlot.LEGS ? innerModel : outerModel);
             renderArmorPiece(poseStack, bufferSource, entity, slot, packedLight, model);

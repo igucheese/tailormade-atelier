@@ -16,7 +16,7 @@ public abstract class PlayerRendererMixin {
     @Inject(method = "setModelProperties", at = @At("TAIL"))
     private void tailormade$hideOverlay(AbstractClientPlayer player, CallbackInfo ci) {
         PlayerModel<AbstractClientPlayer> m = ((PlayerRenderer)(Object)this).getModel();
-//        if (hasTailored(player, EquipmentSlot.HEAD))  m.hat.visible = false;
+        // if (hasTailored(player, EquipmentSlot.HEAD))  m.hat.visible = false; // 一旦頭部分はオーバーレイも表示にしておく…髪の表現とかあるし！
         if (hasTailored(player, EquipmentSlot.CHEST)) { m.jacket.visible = false; m.leftSleeve.visible = false; m.rightSleeve.visible = false; }
         if (hasTailored(player, EquipmentSlot.LEGS))  { m.leftPants.visible = false; m.rightPants.visible = false; }
     }

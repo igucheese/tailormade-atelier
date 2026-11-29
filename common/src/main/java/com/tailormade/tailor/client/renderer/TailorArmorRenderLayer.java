@@ -5,7 +5,9 @@ import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -40,7 +42,7 @@ public class TailorArmorRenderLayer extends RenderLayer<AbstractClientPlayer, Pl
         if (MannequinStylePreviewHelper.isHideArmor()) { return; }
 
         var parent = getParentModel();
-        var tailor = createTailorModel(player);
+        var tailor = tailorModel(player, RenderingHelper.skinHasHatOverlay(player));
 
         parent.copyPropertiesTo(tailor);
         tailor.jacket.copyFrom(tailor.body);
@@ -66,9 +68,22 @@ public class TailorArmorRenderLayer extends RenderLayer<AbstractClientPlayer, Pl
         return compositor.getOrUpdate(player);
     }
 
-    private static PlayerModel<AbstractClientPlayer> createTailorModel(AbstractClientPlayer p) {
+    private final PlayerModel<AbstractClientPlayer>[] models = new PlayerModel[4];
+    private PlayerModel<AbstractClientPlayer> tailorModel(AbstractClientPlayer p, boolean hatThick) {
         boolean isSlim = p.getSkin().model() == PlayerSkin.Model.SLIM;
-        MeshDefinition mesh = PlayerModel.createMesh(new CubeDeformation(0.1f), isSlim);
+        int i = (isSlim ? 1 : 0) + (hatThick ? 2 : 0);
+        if (models[i] == null) models[i] = createTailorModel(isSlim, hatThick);
+        return models[i];
+    }
+    private static PlayerModel<AbstractClientPlayer> createTailorModel(boolean isSlim, boolean hasHat) {
+        float base = 0.1f;
+        float hat  = hasHat ? 0.8f : 0.1f;
+        MeshDefinition mesh = PlayerModel.createMesh(new CubeDeformation(base), isSlim);
+        mesh.getRoot().addOrReplaceChild(
+                "hat",
+                CubeListBuilder.create().texOffs(32, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f, new CubeDeformation(hat)),
+                PartPose.ZERO
+        );
         return new PlayerModel<>(LayerDefinition.create(mesh, 64, 64).bakeRoot(), isSlim);
     }
 }
