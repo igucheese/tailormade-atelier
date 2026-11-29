@@ -3,6 +3,7 @@ package com.tailormade.tailor.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.PartPose;
@@ -22,24 +23,26 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Objects;
 
-public class TailorArmorRenderLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+public class TailorArmorRenderLayer<T extends LivingEntity, M extends HumanoidModel<T>>
+        extends RenderLayer<T, M> {
+
     private static ResourceLocation previewOverride = null;
 
     public static void setPreviewOverride(ResourceLocation tex) { previewOverride = tex; }
     public static ResourceLocation getPreviewOverride() { return previewOverride; }
     public static void clearPreviewOverride() { previewOverride = null; }
-    private String lastPatternHash = null;
 
-    public TailorArmorRenderLayer(
-        RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
+    public TailorArmorRenderLayer(RenderLayerParent<T, M> parent) {
         super(parent);
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        ResourceLocation texture = resolveTexture(player);
+    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight,
+                       T entity, float limbSwing, float limbSwingAmount, float partialTick,
+                       float ageInTicks, float netHeadYaw, float headPitch) {
+        ResourceLocation texture = resolveTexture(entity);
         if (texture == null) return;
-        if (MannequinStylePreviewHelper.isHideArmor()) { return; }
+        if (MannequinStylePreviewHelper.isHideArmor()) return;
 
         var parent = getParentModel();
         var tailor = tailorModel(player, RenderingHelper.skinHasHatOverlay(player));
@@ -62,10 +65,10 @@ public class TailorArmorRenderLayer extends RenderLayer<AbstractClientPlayer, Pl
         );
         poseStack.popPose();
     }
-    private ResourceLocation resolveTexture(AbstractClientPlayer player) {
+    private ResourceLocation resolveTexture(T entity) {
         if (previewOverride != null) return previewOverride;
-        TailorTextureCompositor compositor = TailorTextureCompositor.getOrCreate(player.getUUID());
-        return compositor.getOrUpdate(player);
+        if (!TailorTextureCompositor.hasAnyTailorGear(entity) && !TailorTextureCompositor.isCached(entity.getUUID())) return null;
+        return TailorTextureCompositor.getOrCreate(entity.getUUID()).getOrUpdate(entity);
     }
 
     private final PlayerModel<AbstractClientPlayer>[] models = new PlayerModel[4];
@@ -85,5 +88,5 @@ public class TailorArmorRenderLayer extends RenderLayer<AbstractClientPlayer, Pl
                 PartPose.ZERO
         );
         return new PlayerModel<>(LayerDefinition.create(mesh, 64, 64).bakeRoot(), isSlim);
-    }
+    }    
 }
