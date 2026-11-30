@@ -82,4 +82,12 @@ public class ModDataComponents {
                             .persistent(Codec.STRING)
                             .networkSynchronized(ByteBufCodecs.STRING_UTF8)
                             .build());
+
+    // 型紙or防具単位で、オリジナルスキンのオーバーレイ部分を表示するかどうかをフラグで持つ
+    public static final RegistrySupplier<DataComponentType<Boolean>> SHOW_OVERLAY =
+            COMPONENTS.register("show_overlay",
+                    () -> DataComponentType.<Boolean>builder()
+                            .persistent(Codec.BOOL)
+                            .networkSynchronized(ByteBufCodecs.BOOL)
+                            .build());
 }

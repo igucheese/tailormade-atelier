@@ -1,5 +1,6 @@
 package com.tailormade.tailor.mixins;
 
+import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -16,6 +17,16 @@ public abstract class PlayerRendererMixin {
     @Inject(method = "setModelProperties", at = @At("TAIL"))
     private void tailormade$hideOverlay(AbstractClientPlayer player, CallbackInfo ci) {
         PlayerModel<AbstractClientPlayer> m = ((PlayerRenderer)(Object)this).getModel();
+
+        // プレビュー画面
+        if (MannequinStylePreviewHelper.isHideOverlays()) {
+            m.jacket.visible = false;
+            m.leftSleeve.visible = false;
+            m.rightSleeve.visible = false;
+            m.leftPants.visible = false;
+            m.rightPants.visible = false;
+        }
+
         // if (hasTailored(player, EquipmentSlot.HEAD))  m.hat.visible = false; // 一旦頭部分はオーバーレイも表示にしておく…髪の表現とかあるし！
         if (hasTailored(player, EquipmentSlot.CHEST)) { m.jacket.visible = false; m.leftSleeve.visible = false; m.rightSleeve.visible = false; }
         if (hasTailored(player, EquipmentSlot.LEGS))  { m.leftPants.visible = false; m.rightPants.visible = false; }
