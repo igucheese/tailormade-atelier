@@ -28,4 +28,14 @@ public class ModBlocks {
             () -> new MannequinBlock(BlockBehaviour.Properties.of()));
     public static final RegistrySupplier<ShowcaseBlock> SHOWCASE = BLOCKS.register("showcase",
             () -> new ShowcaseBlock(BlockBehaviour.Properties.of()));
+
+    // 防具設置
+    public static final RegistrySupplier<PlacedHatBlock> PLACED_HAT = BLOCKS.register("placed_hat",
+            () -> new PlacedHatBlock(BlockBehaviour.Properties.of()));
+    public static final RegistrySupplier<PlacedChestBlock> PLACED_CHEST = BLOCKS.register("placed_chest",
+            () -> new PlacedChestBlock(BlockBehaviour.Properties.of()));
+    public static final RegistrySupplier<PlacedLegsBlock> PLACED_LEGS = BLOCKS.register("placed_legs",
+            () -> new PlacedLegsBlock(BlockBehaviour.Properties.of()));
+    public static final RegistrySupplier<PlacedBootsBlock> PLACED_BOOTS = BLOCKS.register("placed_boots",
+            () -> new PlacedBootsBlock(BlockBehaviour.Properties.of()));
 }

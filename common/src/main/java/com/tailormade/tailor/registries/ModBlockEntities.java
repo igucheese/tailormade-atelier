@@ -1,6 +1,7 @@
 package com.tailormade.tailor.registries;
 
 import com.tailormade.tailor.entities.blockentities.MannequinEntity;
+import com.tailormade.tailor.entities.blockentities.PlacedArmorBlockEntity;
 import com.tailormade.tailor.entities.blockentities.ShowcaseBlockEntity;
 import com.tailormade.tailor.entities.blockentities.TailorBlockEntity;
 import dev.architectury.registry.registries.DeferredRegister;
@@ -39,6 +40,17 @@ public class ModBlockEntities {
                     BlockEntityType.Builder.of(
                             ShowcaseBlockEntity::new,
                             ModBlocks.SHOWCASE.get()
+                    ).build(null)
+            );
+
+    public static final RegistrySupplier<BlockEntityType<PlacedArmorBlockEntity>> PLACED_ARMOR_ENTITY =
+            BLOCK_ENTITIES.register("placed_armor_block_entity", () ->
+                    BlockEntityType.Builder.of(
+                            PlacedArmorBlockEntity::new,
+                            ModBlocks.PLACED_HAT.get(),
+                            ModBlocks.PLACED_CHEST.get(),
+                            ModBlocks.PLACED_LEGS.get(),
+                            ModBlocks.PLACED_BOOTS.get()
                     ).build(null)
             );
 }

@@ -1,11 +1,13 @@
 package com.tailormade.tailor;
 
 import com.mojang.logging.LogUtils;
+import com.tailormade.tailor.client.ClientEvents;
 import com.tailormade.tailor.events.ModServerEvents;
 import com.tailormade.tailor.registries.ModBlockEntities;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.registries.ModMenuTypes;
 import com.tailormade.tailor.registries.ModNetworking;
+import com.tailormade.tailor.utils.placing.ArmorPlacementHandler;
 import dev.architectury.event.events.common.LifecycleEvent;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
@@ -59,7 +61,9 @@ public class Tailormade {
         ModDataComponents.COMPONENTS.register();
         ModMenuTypes.MENUS.register();
         ModNetworking.register();
+        ArmorPlacementHandler.init();
         ModServerEvents.register();
+        ClientEvents.register();
         LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("HELLO from server starting"));
     }
 }
