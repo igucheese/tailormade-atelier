@@ -1481,7 +1481,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         List<LayerData> layerData = new ArrayList<>();
         for (int i = 0; i < layers.size(); i++) {
             layerData.add(
-                    LayerService.newLayer(i, i, new PixelData(layers.get(i).pixelData()), layers.get(i).isVisible())
+                    LayerService.newLayer(i, i, new PixelData(layers.get(i).pixelData()), layers.get(i).isVisible(), layers.get(i).alpha())
             );
         }
 
