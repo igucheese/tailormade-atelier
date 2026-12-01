@@ -481,6 +481,7 @@ public class PowderRoomScreen extends Screen {
         SkinLayerRenderLayer.setUnderwearPreview(previewUnderwear);
 
         MannequinStylePreviewHelper.setHideArmor(true);
+        MannequinStylePreviewHelper.setHideOverlays(true);
         SkinLayerRenderLayer.setIsForcePreview(true);
 
         float savedXRot = mc.player.getXRot();
@@ -512,6 +513,7 @@ public class PowderRoomScreen extends Screen {
             mc.player.xRotO = savedXRotO;
             SkinLayerRenderLayer.clearPreview();
             MannequinStylePreviewHelper.setHideArmor(false);
+            MannequinStylePreviewHelper.setHideOverlays(false);
             SkinLayerRenderLayer.setIsForcePreview(false);
         }
     }
