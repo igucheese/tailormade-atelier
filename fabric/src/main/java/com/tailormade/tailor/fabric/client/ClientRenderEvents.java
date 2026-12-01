@@ -13,6 +13,7 @@ public class ClientRenderEvents {
     public static void register() {
         EntityRendererRegistry.register(ModBlockEntities.MANNEQUIN, MannequinRenderer::new);
         EntityModelLayerRegistry.register(MannequinModel.LAYER_LOCATION, MannequinModel::createBodyLayer);
+        EntityModelLayerRegistry.register(MannequinModel.LAYER_LOCATION_SLIM, MannequinModel::createSlimBodyLayer);
 
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof PlayerRenderer playerRenderer) {

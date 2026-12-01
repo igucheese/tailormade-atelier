@@ -30,5 +30,6 @@ public class ClientRenderEvents {
 
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MannequinModel.LAYER_LOCATION, MannequinModel::createBodyLayer);
+        event.registerLayerDefinition(MannequinModel.LAYER_LOCATION_SLIM, MannequinModel::createSlimBodyLayer);
     }
 }
