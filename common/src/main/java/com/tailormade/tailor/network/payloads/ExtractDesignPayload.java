@@ -7,6 +7,7 @@ import com.tailormade.tailor.data.DesignData;
 import com.tailormade.tailor.data.constants.PatternType;
 import com.tailormade.tailor.data.records.DesignDataRecord;
 import com.tailormade.tailor.entities.items.PatternItem;
+import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.ChatService;
 import com.tailormade.tailor.utils.PatternDataSaver;
 import com.tailormade.tailor.utils.SoundService;
@@ -121,6 +122,7 @@ public record ExtractDesignPayload(UUID patternId) implements CustomPacketPayloa
             ItemStack itemStack = menu.getSlot(ManagerMenu.SLOT_EXTRACT_PATTERN).getItem();
             if (!newPatternStack.isEmpty()) {
                 ItemStack toReturn = itemStack.copy();
+                toReturn.set(ModDataComponents.OWNER_ID.get(), player.getUUID().toString());
                 menu.getSlot(ManagerMenu.SLOT_EXTRACT_PATTERN).set(ItemStack.EMPTY);
                 player.getInventory().placeItemBackInInventory(toReturn);
             }

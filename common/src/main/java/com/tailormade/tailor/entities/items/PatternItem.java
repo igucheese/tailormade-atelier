@@ -80,6 +80,16 @@ public class PatternItem extends Item {
             if (dataRecord.isLocked()) {
                 tooltip.add(Component.translatable("item.tailormade.pattern.description.locked").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
+            if (dataRecord.userId() != null) {
+                GlobalPlayer playerData = GlobalPlayerCache.get(dataRecord.userId());
+                String playerName = null;
+                if (playerData != null) {
+                    playerName = playerData.name();
+                } else {
+                    playerName = dataRecord.designerId().toString();
+                }
+                tooltip.add(Component.translatable("item.tailormade.pattern.description.crafter", playerName).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            }
             if (dataRecord.designerId() != null) {
                 UUID searchingId = (!dataRecord.designerId().equals(dataRecord.userId())) ? dataRecord.designerId() : dataRecord.userId();
                 GlobalPlayer playerData = GlobalPlayerCache.get(searchingId);
