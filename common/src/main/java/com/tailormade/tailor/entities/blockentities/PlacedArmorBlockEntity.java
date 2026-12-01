@@ -28,7 +28,6 @@ public class PlacedArmorBlockEntity extends BlockEntity {
     public int size() { return stacks.size(); }
 
     public void push(ItemStack s) { stacks.add(s.copy()); sync(); }
-
     public ItemStack pop() {
         ItemStack top = stacks.remove(stacks.size() - 1);
         sync();

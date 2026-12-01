@@ -38,4 +38,6 @@ public class ModBlocks {
             () -> new PlacedLegsBlock(BlockBehaviour.Properties.of()));
     public static final RegistrySupplier<PlacedBootsBlock> PLACED_BOOTS = BLOCKS.register("placed_boots",
             () -> new PlacedBootsBlock(BlockBehaviour.Properties.of()));
+    public static final RegistrySupplier<HangerBlock> HANGER = BLOCKS.register("tailor_hanger",
+            () -> new HangerBlock(BlockBehaviour.Properties.of()));
 }

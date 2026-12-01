@@ -48,6 +48,7 @@ public class Tailormade {
                     output.accept(CATALOG_BOOK.get());
                     output.accept(BLEACH.get());
                     output.accept(MANNEQUIN_ITEM.get());
+                    output.accept(HANGER_ITEM.get());
                 });
             })
     );
