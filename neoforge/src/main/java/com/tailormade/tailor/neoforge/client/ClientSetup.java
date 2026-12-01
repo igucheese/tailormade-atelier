@@ -1,5 +1,6 @@
 package com.tailormade.tailor.neoforge.client;
 
+import com.tailormade.tailor.client.ClientGeneralSetup;
 import com.tailormade.tailor.client.ClientScreenRegistry;
 import com.tailormade.tailor.client.screen.BleachScreen;
 import com.tailormade.tailor.client.screen.DesignerScreen;
@@ -14,6 +15,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
@@ -45,5 +47,10 @@ public class ClientSetup {
         MenuType rawType = (MenuType) type.get();
         MenuScreens.ScreenConstructor rawConstructor = (menu, inv, title) -> factory.create(menu, inv, title);
         event.register(rawType, rawConstructor);
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+//        ClientGeneralSetup.init();
     }
 }
