@@ -73,6 +73,10 @@ public class SaveDesignPayloadHandler {
             // ID を転写しておく
             patternStack.set(ModDataComponents.PATTERN_ID.get(), stack.get(ModDataComponents.PATTERN_ID.get()));
         }
+        if (!stack.has(ModDataComponents.OWNER_ID.get())) {
+            // 所有者IDをセット
+            patternStack.set(ModDataComponents.OWNER_ID.get(), player.getUUID().toString());
+        }
         menu.getPatternContainer().setItem(slotIndex, patternStack);
         menu.getPatternContainer().setChanged();
 

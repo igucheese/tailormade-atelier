@@ -16,20 +16,21 @@ public class MannequinRenderer extends LivingEntityRenderer<MannequinEntity, Man
     private static final ResourceLocation TRANSPARENT_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(MODID, "textures/entity/mannequin_empty.png");
 
+    private final MannequinModel normalModel;
+    private final MannequinModel slimModel;
+
     public MannequinRenderer(EntityRendererProvider.Context ctx) {
-        super(
-                ctx,
-                new MannequinModel(ctx.bakeLayer(MannequinModel.LAYER_LOCATION)),
-                0.0F
-        );
+        super(ctx, new MannequinModel(ctx.bakeLayer(MannequinModel.LAYER_LOCATION)), 0.0F);
+        this.normalModel = this.model;
+        this.slimModel = new MannequinModel(ctx.bakeLayer(MannequinModel.LAYER_LOCATION_SLIM));
         addLayer(new MannequinTailorRenderLayer(this, ctx));
     }
 
     @Override
     public void render(MannequinEntity entity, float entityYaw, float partialTick,
                        PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-        super.render(entity, entityYaw, partialTick, poseStack, bufferSource,
-                LightTexture.pack(15, 15));
+        this.model = entity.isSlim() ? slimModel : normalModel;
+        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, LightTexture.pack(15, 15));
     }
 
     @Override
