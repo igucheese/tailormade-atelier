@@ -35,7 +35,7 @@ public class MannequinTailorRenderLayer extends RenderLayer<MannequinEntity, Man
 
         getParentModel().renderBase(
                 poseStack,
-                bufferSource.getBuffer(RenderType.entityCutoutNoCull(
+                bufferSource.getBuffer(RenderType.armorCutoutNoCull(
                         ResourceLocation.fromNamespaceAndPath(MODID, "textures/block/mannequin.png")
                 )),
                 fullLight,
@@ -53,7 +53,7 @@ public class MannequinTailorRenderLayer extends RenderLayer<MannequinEntity, Man
             poseStack.scale(1.004F, 1.004F, 1.004F);
             getParentModel().renderToBuffer(
                     poseStack,
-                    bufferSource.getBuffer(RenderType.entityCutoutNoCull(texture)),
+                    bufferSource.getBuffer(RenderType.armorCutoutNoCull(texture)),
                     fullLight,
                     OverlayTexture.NO_OVERLAY
             );
