@@ -112,6 +112,7 @@ public record CopyDesignPayload(int slotIndex, UUID patternId) implements Custom
             ItemStack itemStack = menu.getSlot(ManagerMenu.SLOT_COPY_PATTERN).getItem();
             if (!itemStack.isEmpty()) {
                 ItemStack toReturn = itemStack.copy();
+                toReturn.set(ModDataComponents.OWNER_ID.get(), player.getUUID().toString());
                 menu.getSlot(ManagerMenu.SLOT_COPY_PATTERN).set(ItemStack.EMPTY);
                 player.getInventory().placeItemBackInInventory(toReturn);
             }

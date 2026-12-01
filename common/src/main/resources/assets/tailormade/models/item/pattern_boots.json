@@ -3,11 +3,18 @@
   "textures": {
     "layer0": "tailormade:item/tailormade_pattern_boots"
   },
-  "display": {
-    "gui": {
-      "rotation": [ 0, 0, 0 ],
-      "translation": [ 0, 0, 0 ],
-      "scale": [ 0.875, 0.875, 0.875 ]
+  "overrides": [
+    {
+      "predicate": {
+        "tailormade:locked": 0.5
+      },
+      "model": "tailormade:item/pattern_boots_locked_mine"
+    },
+    {
+      "predicate": {
+        "tailormade:locked": 1.0
+      },
+      "model": "tailormade:item/pattern_boots_locked"
     }
-  }
+  ]
 }

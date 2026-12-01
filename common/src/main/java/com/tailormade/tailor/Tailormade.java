@@ -1,15 +1,20 @@
 package com.tailormade.tailor;
 
 import com.mojang.logging.LogUtils;
+import com.tailormade.tailor.client.ClientEvents;
+import com.tailormade.tailor.client.ClientGeneralSetup;
 import com.tailormade.tailor.events.ModServerEvents;
 import com.tailormade.tailor.registries.ModBlockEntities;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.registries.ModMenuTypes;
 import com.tailormade.tailor.registries.ModNetworking;
+import com.tailormade.tailor.utils.placing.ArmorPlacementHandler;
 import dev.architectury.event.events.common.LifecycleEvent;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
+import dev.architectury.utils.Env;
+import dev.architectury.utils.EnvExecutor;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -46,6 +51,7 @@ public class Tailormade {
                     output.accept(CATALOG_BOOK.get());
                     output.accept(BLEACH.get());
                     output.accept(MANNEQUIN_ITEM.get());
+                    output.accept(HANGER_ITEM.get());
                 });
             })
     );
@@ -59,7 +65,10 @@ public class Tailormade {
         ModDataComponents.COMPONENTS.register();
         ModMenuTypes.MENUS.register();
         ModNetworking.register();
+        ArmorPlacementHandler.init();
         ModServerEvents.register();
-        LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("HELLO from server starting"));
+        ClientEvents.register();
+        EnvExecutor.runInEnv(Env.CLIENT, () -> ClientGeneralSetup::init);
+        LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("Welcome to Tailormade!"));
     }
 }
