@@ -84,7 +84,7 @@ public class SaveDesignPayloadHandler {
         if (!isValidSize) { return; }
 
         // 保存実行
-        DesignDataRecord newDesign = PatternDataSaver.saveDeign(level, patternStack, packet.pixelData(), packet.layers(), newPatternItem, player.getUUID(), name, packet.isSlim(), packet.isLocked());
+        DesignDataRecord newDesign = PatternDataSaver.saveDeign(level, patternStack, packet.pixelData(), packet.layers(), newPatternItem, player.getUUID(), name, packet.isSlim(), packet.isLocked(), packet.showOverlay());
         if (newDesign != null) {
             player.containerMenu.broadcastChanges();
             ChatService.showMessage(player, Component.translatable("message.tailormade.pattern_manager.design_saved"), true);

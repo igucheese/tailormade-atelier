@@ -37,6 +37,8 @@ public class GeneralService {
         if (stack.isEmpty()) return false;
         String patternId = stack.get(ModDataComponents.PATTERN_ID.get());
         if (patternId == null || patternId.isBlank()) return false;
+        boolean showOverlay = Boolean.TRUE.equals(stack.get(ModDataComponents.SHOW_OVERLAY.get()));
+        if (showOverlay) return false;
         PixelData pd = getPixelDataFromId(patternId);
         if (pd == null) return false;
         return true;

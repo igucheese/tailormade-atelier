@@ -14,7 +14,7 @@ import java.util.List;
 import static com.tailormade.tailor.Tailormade.MODID;
 
 public record SaveDesignPayload (
-        int slotIndex, PatternType patternType, PixelData pixelData, String name, List<LayerData> layers, boolean isSlim, boolean isLocked
+        int slotIndex, PatternType patternType, PixelData pixelData, String name, List<LayerData> layers, boolean isSlim, boolean isLocked, boolean showOverlay
 ) implements CustomPacketPayload {
     public static final ResourceLocation ID =
             ResourceLocation.fromNamespaceAndPath(MODID, "save_design_pattern");
@@ -36,6 +36,7 @@ public record SaveDesignPayload (
         LayerData.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buf, packet.layers());
         buf.writeBoolean(packet.isSlim());
         buf.writeBoolean(packet.isLocked());
+        buf.writeBoolean(packet.showOverlay());
     }
 
     private static SaveDesignPayload decode(RegistryFriendlyByteBuf buf) {
@@ -53,7 +54,8 @@ public record SaveDesignPayload (
         List<LayerData> layers = LayerData.STREAM_CODEC.apply(ByteBufCodecs.list()).decode(buf);
         boolean isSlim = buf.readBoolean();
         boolean isLocked = buf.readBoolean();
-        return new SaveDesignPayload(slotIndex, patternType, pixels, name, layers, isSlim, isLocked);
+        boolean showOverlay = buf.readBoolean();
+        return new SaveDesignPayload(slotIndex, patternType, pixels, name, layers, isSlim, isLocked, showOverlay);
     }
 
     @Override

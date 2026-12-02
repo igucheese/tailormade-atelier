@@ -106,6 +106,8 @@ public class ConfirmTailorPayloadHandler {
 
         armorStack.set(ModDataComponents.PATTERN_ID.get(), id);
         String patternName = patternStack.get(ModDataComponents.PATTERN_NAME.get());
+        boolean showOverlay = Boolean.TRUE.equals(patternStack.get(ModDataComponents.SHOW_OVERLAY.get()));
+        armorStack.set(ModDataComponents.SHOW_OVERLAY.get(), showOverlay);
         String thisName = packet.name();
         String thisSerial = packet.serial();
         String tailorName = packet.tailorName();
