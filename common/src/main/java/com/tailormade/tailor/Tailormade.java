@@ -68,7 +68,7 @@ public class Tailormade {
         ModNetworking.register();
         ArmorPlacementHandler.init();
         ModServerEvents.register();
-        ClientEvents.register();
+        EnvExecutor.runInEnv(Env.CLIENT, () -> ClientEvents::register);
         EnvExecutor.runInEnv(Env.CLIENT, () -> ClientGeneralSetup::init);
         LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("Welcome to Tailormade!"));
     }
