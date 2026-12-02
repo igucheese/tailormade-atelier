@@ -110,7 +110,7 @@ public record ExtractDesignPayload(UUID patternId) implements CustomPacketPayloa
 
         // 保存実行
         // 所有者を抽出した人に更新
-        DesignDataRecord newDesign = PatternDataSaver.saveDeign((ServerLevel) player.level(), newPatternStack, orgData.pixelData(), orgData.layers(), newPatternItem, player.getUUID(), orgData.name(), orgData.designerId(), false, true, false, orgData.isSlim());
+        DesignDataRecord newDesign = PatternDataSaver.saveDeign((ServerLevel) player.level(), newPatternStack, orgData.pixelData(), orgData.layers(), newPatternItem, player.getUUID(), orgData.name(), orgData.designerId(), false, true, false, orgData.isSlim(), orgData.isLocked());
         if (newDesign != null) {
             Tailormade.LOGGER.warn(
                     "SavePattern: 抽出したよ！もとのID: {}、抽出品のID: {}",
