@@ -12,6 +12,8 @@ import dev.architectury.event.events.common.LifecycleEvent;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
+import dev.architectury.utils.Env;
+import dev.architectury.utils.EnvExecutor;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -64,7 +66,7 @@ public class Tailormade {
         ModNetworking.register();
         ArmorPlacementHandler.init();
         ModServerEvents.register();
-        ClientEvents.register();
+        EnvExecutor.runInEnv(Env.CLIENT, () -> ClientEvents::register);
         LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("HELLO from server starting"));
     }
 }
