@@ -10,6 +10,7 @@ import com.tailormade.tailor.entities.items.PatternItem;
 import com.tailormade.tailor.network.payloads.ConfirmTailorPayload;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.DyeCostCalculator;
+import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -167,6 +168,8 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
             TailorArmorRenderLayer.setPreviewOverride(previewTex);
         }
 
+        MannequinStylePreviewHelper.setHideVanillaArmor(true);
+
         try {
             InventoryScreen.renderEntityInInventoryFollowsMouse(
                     g,
@@ -182,6 +185,7 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
             );
         } finally {
             TailorArmorRenderLayer.clearPreviewOverride();
+            MannequinStylePreviewHelper.setHideVanillaArmor(false);
         }
     }
 

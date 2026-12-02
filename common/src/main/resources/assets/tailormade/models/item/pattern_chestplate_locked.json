@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tailormade:item/tailormade_pattern_chestplate_locked"
+  }
+}

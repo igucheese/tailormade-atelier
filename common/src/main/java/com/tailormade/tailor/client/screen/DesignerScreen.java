@@ -20,6 +20,7 @@ import com.tailormade.tailor.network.payloads.SaveDesignPayload;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.registries.ModItems;
 import com.tailormade.tailor.utils.DesignAccessor;
+import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import com.tailormade.tailor.utils.editor.ColorService;
 import com.tailormade.tailor.utils.editor.LayerService;
 import com.tailormade.tailor.utils.editor.LayerThumbnailManager;
@@ -717,6 +718,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         mc.player.setXRot(previewPitch);
         mc.player.xRotO = previewPitch;
 
+        MannequinStylePreviewHelper.setHideVanillaArmor(true);
+
         try {
             Quaternionf pose = new Quaternionf()
                     .rotateZ((float) Math.PI)
@@ -738,6 +741,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
             mc.player.setXRot(savedXRot);
             mc.player.xRotO = savedXRotO;
             TailorArmorRenderLayer.clearPreviewOverride();
+            MannequinStylePreviewHelper.setHideVanillaArmor(false);
         }
     }
 
@@ -1477,7 +1481,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         List<LayerData> layerData = new ArrayList<>();
         for (int i = 0; i < layers.size(); i++) {
             layerData.add(
-                    LayerService.newLayer(i, i, new PixelData(layers.get(i).pixelData()), layers.get(i).isVisible())
+                    LayerService.newLayer(i, i, new PixelData(layers.get(i).pixelData()), layers.get(i).isVisible(), layers.get(i).alpha())
             );
         }
 
