@@ -186,6 +186,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
 
     private boolean isPatternSet = false;
     private boolean isSlim = false;
+    private boolean isLocked = false;
     private boolean isGuideVisible = true;
 
     private long window;
@@ -329,7 +330,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         this.nameInput.setValue("");
         if (record != null) {
             this.nameInput.setValue(record.name());
-            isSlim = record.isSlim();
+            this.isSlim = record.isSlim();
+            this.isLocked = record.isLocked();
         }
     }
 
@@ -1492,7 +1494,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
                         new PixelData(canvas.getPixels()),
                         this.nameInput.getValue(),
                         layerData,
-                        isSlim
+                        this.isSlim,
+                        this.isLocked
                 )
         );
 
