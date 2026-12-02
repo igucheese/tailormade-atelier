@@ -1,9 +1,6 @@
 package com.tailormade.tailor.client;
 
-import com.tailormade.tailor.client.screen.CatalogScreen;
-import com.tailormade.tailor.client.screen.DesignerScreen;
-import com.tailormade.tailor.client.screen.PowderRoomScreen;
-import com.tailormade.tailor.client.screen.WardrobeScreen;
+import com.tailormade.tailor.client.screen.*;
 import com.tailormade.tailor.entities.blockentities.MannequinEntity;
 import com.tailormade.tailor.network.payloads.SyncMannequinPayload;
 import net.fabricmc.api.EnvType;
@@ -55,5 +52,9 @@ public class ClientHooks {
         if (minecraft.player != null && minecraft.screen instanceof DesignerScreen) {
             minecraft.player.closeContainer();
         }
+    }
+
+    public static void openMannequinGui(UUID id, int poseId) {
+        Minecraft.getInstance().setScreen(new MannequinScreen(id, poseId));
     }
 }

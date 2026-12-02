@@ -47,4 +47,9 @@ public class MannequinRenderer extends LivingEntityRenderer<MannequinEntity, Man
     protected float getShadowRadius(MannequinEntity entity) {
         return 0F;
     }
+
+    @Override
+    protected boolean shouldShowName(MannequinEntity entity) {
+        return false;
+    }
 }
