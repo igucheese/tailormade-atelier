@@ -33,4 +33,6 @@ public class ModItems {
     public static final RegistrySupplier<BlockItem> MANNEQUIN_ITEM = ITEMS.register("mannequin", () -> new BlockItem(MANNEQUIN.get(), new Item.Properties()));
     public static final RegistrySupplier<BlockItem> SHOWCASE_ITEM = ITEMS.register("showcase", () -> new BlockItem(SHOWCASE.get(), new Item.Properties()));
     public static final RegistrySupplier<CatalogBookItem> CATALOG_BOOK = ITEMS.register("catalog_book", () -> new CatalogBookItem(new Item.Properties()));
+
+    public static final RegistrySupplier<BlockItem> HANGER_ITEM = ITEMS.register("tailor_hanger", () -> new BlockItem(HANGER.get(), new Item.Properties()));
 }
