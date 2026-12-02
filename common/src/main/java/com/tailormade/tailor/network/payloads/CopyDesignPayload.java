@@ -101,7 +101,7 @@ public record CopyDesignPayload(int slotIndex, UUID patternId) implements Custom
         // 保存実行
         // 所有者をコピーした人に変更
         // ロック状態は false にする
-        DesignDataRecord newDesign = PatternDataSaver.saveDeign(level, patternStack, orgData.pixelData(), orgData.layers(), newPatternItem, player.getUUID(), orgData.name(), orgData.designerId(), true, false, false, orgData.isSlim(), orgData.isLocked());
+        DesignDataRecord newDesign = PatternDataSaver.saveDeign(level, patternStack, orgData.pixelData(), orgData.layers(), newPatternItem, player.getUUID(), orgData.name(), orgData.designerId(), true, false, false, orgData.isSlim(), orgData.isLocked(), orgData.showOverlay());
         if (newDesign != null) {
             Tailormade.LOGGER.warn(
                     "SavePattern: コピーしたよ！もとのID: {}、コピー品のID: {}",
