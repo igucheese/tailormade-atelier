@@ -52,7 +52,7 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
     public static LayerDefinition createBodyLayer() { return createBodyLayer(false); }
     public static LayerDefinition createSlimBodyLayer() { return createBodyLayer(true); }
 
-    private static LayerDefinition createBodyLayer(boolean slim) {
+    public static MeshDefinition createMesh(boolean slim) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         int aw = slim ? 3 : 4;
@@ -117,6 +117,11 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
                         .texOffs(0, 48).addBox(-2F, 0F, -2F, 4, 12, 4, new CubeDeformation(overlaySize)),
                 PartPose.offset(2F, 12F, 0F));
 
+        return mesh;
+    }
+
+    private static LayerDefinition createBodyLayer(boolean slim) {
+        MeshDefinition mesh = createMesh(slim);
         return LayerDefinition.create(mesh, 64, 64);
     }
 
@@ -131,6 +136,15 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
             default -> {}
         }
         syncOverlay();
+    }
+
+    public void setAllVisible(boolean bl) {
+        this.leftSleeve.visible = bl;
+        this.rightSleeve.visible = bl;
+        this.leftPants.visible = bl;
+        this.rightPants.visible = bl;
+        this.jacket.visible = bl;
+        this.hat.visible = bl;
     }
 
     private void resetPose() {
