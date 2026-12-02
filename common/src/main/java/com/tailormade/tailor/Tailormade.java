@@ -2,6 +2,7 @@ package com.tailormade.tailor;
 
 import com.mojang.logging.LogUtils;
 import com.tailormade.tailor.client.ClientEvents;
+import com.tailormade.tailor.client.ClientGeneralSetup;
 import com.tailormade.tailor.events.ModServerEvents;
 import com.tailormade.tailor.registries.ModBlockEntities;
 import com.tailormade.tailor.registries.ModDataComponents;
@@ -67,6 +68,7 @@ public class Tailormade {
         ArmorPlacementHandler.init();
         ModServerEvents.register();
         EnvExecutor.runInEnv(Env.CLIENT, () -> ClientEvents::register);
-        LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("HELLO from server starting"));
+        EnvExecutor.runInEnv(Env.CLIENT, () -> ClientGeneralSetup::init);
+        LifecycleEvent.SERVER_STARTING.register(server -> LOGGER.info("Welcome to Tailormade!"));
     }
 }
