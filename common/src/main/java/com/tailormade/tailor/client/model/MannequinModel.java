@@ -15,6 +15,8 @@ import static com.tailormade.tailor.Tailormade.MODID;
 public class MannequinModel extends EntityModel<MannequinEntity> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(MODID, "mannequin"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION_SLIM =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "mannequin_slim"), "main");
 
     private final ModelPart head;
     private final ModelPart body;
@@ -47,9 +49,13 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
         this.leftPants = root.getChild("leftPants");
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return createBodyLayer(false); }
+    public static LayerDefinition createSlimBodyLayer() { return createBodyLayer(true); }
+
+    private static LayerDefinition createBodyLayer(boolean slim) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
+        int aw = slim ? 3 : 4;
 
         root.addOrReplaceChild("head",
                 CubeListBuilder.create()
@@ -63,23 +69,23 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
 
         root.addOrReplaceChild("leftArm",
                 CubeListBuilder.create()
-                        .texOffs(32, 48).addBox(-3F, -2F, -2F, 4, 12, 4, new CubeDeformation(0F)),
-                PartPose.offset(-5F, 2F, 0F));
+                        .texOffs(32, 48).addBox(slim ? -2F : -3F, -2F, -2F, aw, 12, 4, new CubeDeformation(0F)),
+                PartPose.offset(slim ? 6F : 7F, 2F, 0F));
 
         root.addOrReplaceChild("rightArm",
                 CubeListBuilder.create()
-                        .texOffs(40, 16).addBox(-1F, -2F, -2F, 4, 12, 4, new CubeDeformation(0F)),
-                PartPose.offset(5F, 2F, 0F));
+                        .texOffs(40, 16).addBox(-1F, -2F, -2F, aw, 12, 4, new CubeDeformation(0F)),
+                PartPose.offset(slim ? -6F : -7F, 2F, 0F));
 
         root.addOrReplaceChild("rightLeg",
                 CubeListBuilder.create()
                         .texOffs(0, 16).addBox(-2F, 0F, -2F, 4, 12, 4, new CubeDeformation(0F)),
-                PartPose.offset(2F, 12F, 0F));
+                PartPose.offset(-2F, 12F, 0F));
 
         root.addOrReplaceChild("leftLeg",
                 CubeListBuilder.create()
                         .texOffs(16, 48).addBox(-2F, 0F, -2F, 4, 12, 4, new CubeDeformation(0F)),
-                PartPose.offset(-2F, 12F, 0F));
+                PartPose.offset(2F, 12F, 0F));
 
         root.addOrReplaceChild("hat",
                 CubeListBuilder.create()
@@ -93,23 +99,23 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
 
         root.addOrReplaceChild("rightSleeve",
                 CubeListBuilder.create()
-                        .texOffs(40, 32).addBox(-1F, -2F, -2F, 4, 12, 4, new CubeDeformation(overlaySize)),
-                PartPose.offset(5F, 2F, 0F));
+                        .texOffs(40, 32).addBox(-1F, -2F, -2F, aw, 12, 4, new CubeDeformation(overlaySize)),
+                PartPose.offset(slim ? -6F : -7F, 2F, 0F));
 
         root.addOrReplaceChild("leftSleeve",
                 CubeListBuilder.create()
-                        .texOffs(48, 48).addBox(-3F, -2F, -2F, 4, 12, 4, new CubeDeformation(overlaySize)),
-                PartPose.offset(-5F, 2F, 0F));
+                        .texOffs(48, 48).addBox(slim ? -2F : -3F, -2F, -2F, aw, 12, 4, new CubeDeformation(overlaySize)),
+                PartPose.offset(slim ? 6F : 7F, 2F, 0F));
 
         root.addOrReplaceChild("rightPants",
                 CubeListBuilder.create()
                         .texOffs(0, 32).addBox(-2F, 0F, -2F, 4, 12, 4, new CubeDeformation(overlaySize)),
-                PartPose.offset(2F, 12F, 0F));
+                PartPose.offset(-2F, 12F, 0F));
 
         root.addOrReplaceChild("leftPants",
                 CubeListBuilder.create()
                         .texOffs(0, 48).addBox(-2F, 0F, -2F, 4, 12, 4, new CubeDeformation(overlaySize)),
-                PartPose.offset(-2F, 12F, 0F));
+                PartPose.offset(2F, 12F, 0F));
 
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -157,15 +163,15 @@ public class MannequinModel extends EntityModel<MannequinEntity> {
     }
 
     private void applyHandsOnHips() {
-        rightArm.zRot = 0.9F;
+        rightArm.zRot = -0.9F;
         rightArm.xRot = -0.4F;
-        leftArm.zRot = -0.9F;
+        leftArm.zRot = 0.9F;
         leftArm.xRot = -0.4F;
     }
 
     private void applyOneArmUp() {
         rightArm.xRot = -(float)(Math.PI * 0.85);
-        rightArm.zRot = 0.1F;
+        rightArm.zRot = -0.1F;
         leftArm.zRot = -0.08F;
         leftArm.xRot = 0.08F;
     }
