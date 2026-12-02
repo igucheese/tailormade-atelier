@@ -59,6 +59,9 @@ public class ModNetworking {
         NetworkManager.registerReceiver(NetworkManager.Side.C2S,
                 RetrieveCatalogPayload.TYPE, RetrieveCatalogPayload.STREAM_CODEC,
                 RetrieveCatalogPayload::handle);
+        NetworkManager.registerReceiver(NetworkManager.Side.C2S,
+                ChangeMannequinPosePayload.TYPE, ChangeMannequinPosePayload.STREAM_CODEC,
+                ChangeMannequinPosePayload::handle);
 
         if (Platform.getEnvironment() == Env.SERVER) {
             registerServerS2CTypes();
@@ -78,6 +81,7 @@ public class ModNetworking {
         NetworkManager.registerS2CPayloadType(OpenCatalogPayload.TYPE, OpenCatalogPayload.STREAM_CODEC);
         NetworkManager.registerS2CPayloadType(CloseDesignScreenPayload.TYPE, CloseDesignScreenPayload.STREAM_CODEC);
         NetworkManager.registerS2CPayloadType(SyncSkinLayerRemovePayload.TYPE, SyncSkinLayerRemovePayload.STREAM_CODEC);
+        NetworkManager.registerS2CPayloadType(OpenMannequinGuiPayload.TYPE, OpenMannequinGuiPayload.STREAM_CODEC);
     }
 
     public static void registerClientReceivers() {
@@ -117,5 +121,8 @@ public class ModNetworking {
         NetworkManager.registerReceiver(NetworkManager.Side.S2C,
                 SyncSkinLayerRemovePayload.TYPE, SyncSkinLayerRemovePayload.STREAM_CODEC,
                 SyncSkinLayerRemovePayload::handle);
+        NetworkManager.registerReceiver(NetworkManager.Side.S2C,
+                OpenMannequinGuiPayload.TYPE, OpenMannequinGuiPayload.STREAM_CODEC,
+                OpenMannequinGuiPayload::handle);
     }
 }

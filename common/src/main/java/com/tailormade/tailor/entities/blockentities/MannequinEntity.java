@@ -2,6 +2,8 @@ package com.tailormade.tailor.entities.blockentities;
 
 import com.tailormade.tailor.data.constants.MannequinPose;
 import com.tailormade.tailor.data.records.DesignDataRecord;
+import com.tailormade.tailor.entities.items.MannequinBatonItem;
+import com.tailormade.tailor.network.payloads.OpenMannequinGuiPayload;
 import com.tailormade.tailor.network.payloads.SyncMannequinPayload;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.DesignAccessor;
@@ -13,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -21,6 +24,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
+import java.util.UUID;
 
 public class MannequinEntity extends LivingEntity {
     public final NonNullList<ItemStack> armorItems = NonNullList.withSize(4, ItemStack.EMPTY);
@@ -115,6 +120,17 @@ public class MannequinEntity extends LivingEntity {
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
 
+        if (hand.equals(InteractionHand.MAIN_HAND) && !held.isEmpty() && held.getItem() instanceof MannequinBatonItem baton) {
+            // 編集UIを開く
+            if (!level().isClientSide) {
+                MannequinPose pose = this.getMannequinPose();
+                UUID uuid = this.getUUID();
+                NetworkManager.sendToPlayer((ServerPlayer) player, new OpenMannequinGuiPayload(uuid, pose.ordinal()));
+            }
+
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
+
         if (!held.isEmpty() && held.getItem() instanceof ArmorItem armor && held.has(ModDataComponents.PATTERN_ID.get())) {
             EquipmentSlot slot = armor.getEquipmentSlot();
             ItemStack current = getItemBySlot(slot);
@@ -127,7 +143,9 @@ public class MannequinEntity extends LivingEntity {
 
             if (!level().isClientSide) {
                 DesignDataRecord design = DesignAccessor.getDesignDataFromId(held.get(ModDataComponents.PATTERN_ID.get()));
-                setSlim(design.isSlim());
+                if (design != null && design.type().equals("chest")) {
+                    setSlim(design.isSlim());
+                }
             }
 
             return InteractionResult.sidedSuccess(level().isClientSide());
@@ -164,7 +182,11 @@ public class MannequinEntity extends LivingEntity {
 
     public void cyclePose() {
         MannequinPose next = getMannequinPose().next();
-        entityData.set(POSE_ID, next.ordinal());
+        setPose(next);
+    }
+
+    public void setPose(MannequinPose pose) {
+        entityData.set(POSE_ID, pose.ordinal());
     }
 
     public boolean isSlim() {
