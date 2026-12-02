@@ -6,6 +6,7 @@ import com.tailormade.tailor.data.*;
 import com.tailormade.tailor.data.records.DesignDataRecord;
 import com.tailormade.tailor.data.records.GlobalPlayer;
 import com.tailormade.tailor.entities.items.PatternItem;
+import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.*;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -95,6 +96,7 @@ public record ImportDesignPayload(DesignDataRecord imported) implements CustomPa
             ItemStack itemStack = menu.getSlot(ManagerMenu.SLOT_IMPORT_PATTERN).getItem();
             if (!itemStack.isEmpty()) {
                 ItemStack toReturn = itemStack.copy();
+                toReturn.set(ModDataComponents.OWNER_ID.get(), player.getUUID().toString());
                 menu.getSlot(ManagerMenu.SLOT_IMPORT_PATTERN).set(ItemStack.EMPTY);
                 player.getInventory().placeItemBackInInventory(toReturn);
             }

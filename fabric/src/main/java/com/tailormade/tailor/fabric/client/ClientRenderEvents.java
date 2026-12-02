@@ -16,6 +16,7 @@ public class ClientRenderEvents {
     public static void register() {
         EntityRendererRegistry.register(ModBlockEntities.MANNEQUIN, MannequinRenderer::new);
         EntityModelLayerRegistry.register(MannequinModel.LAYER_LOCATION, MannequinModel::createBodyLayer);
+        EntityModelLayerRegistry.register(MannequinModel.LAYER_LOCATION_SLIM, MannequinModel::createSlimBodyLayer);
         BlockEntityRendererRegistry.register(ModBlockEntities.PLACED_ARMOR_ENTITY.get(), PlacedArmorRenderer::new);
         BlockEntityRendererRegistry.register(ModBlockEntities.HANGER_BLOCK_ENTITY.get(), HangerArmorRenderer::new);
 

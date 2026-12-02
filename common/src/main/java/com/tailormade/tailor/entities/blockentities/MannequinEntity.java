@@ -1,7 +1,12 @@
 package com.tailormade.tailor.entities.blockentities;
 
 import com.tailormade.tailor.data.constants.MannequinPose;
+import com.tailormade.tailor.data.records.DesignDataRecord;
+import com.tailormade.tailor.entities.items.MannequinBatonItem;
+import com.tailormade.tailor.network.payloads.OpenMannequinGuiPayload;
 import com.tailormade.tailor.network.payloads.SyncMannequinPayload;
+import com.tailormade.tailor.registries.ModDataComponents;
+import com.tailormade.tailor.utils.DesignAccessor;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -10,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,12 +25,14 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class MannequinEntity extends LivingEntity {
+import java.util.UUID;
 
+public class MannequinEntity extends LivingEntity {
     public final NonNullList<ItemStack> armorItems = NonNullList.withSize(4, ItemStack.EMPTY);
     public final NonNullList<ItemStack> handItems = NonNullList.withSize(2, ItemStack.EMPTY);
     private float facingYRot = 0F;
     private static final EntityDataAccessor<Integer> POSE_ID = SynchedEntityData.defineId(MannequinEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_SLIM = SynchedEntityData.defineId(MannequinEntity.class, EntityDataSerializers.BOOLEAN);
 
     public MannequinEntity(EntityType<? extends LivingEntity> type, Level level) {
         super(type, level);
@@ -112,7 +120,18 @@ public class MannequinEntity extends LivingEntity {
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
 
-        if (!held.isEmpty() && held.getItem() instanceof ArmorItem armor) {
+        if (hand.equals(InteractionHand.MAIN_HAND) && !held.isEmpty() && held.getItem() instanceof MannequinBatonItem baton) {
+            // 編集UIを開く
+            if (!level().isClientSide) {
+                MannequinPose pose = this.getMannequinPose();
+                UUID uuid = this.getUUID();
+                NetworkManager.sendToPlayer((ServerPlayer) player, new OpenMannequinGuiPayload(uuid, pose.ordinal()));
+            }
+
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
+
+        if (!held.isEmpty() && held.getItem() instanceof ArmorItem armor && held.has(ModDataComponents.PATTERN_ID.get())) {
             EquipmentSlot slot = armor.getEquipmentSlot();
             ItemStack current = getItemBySlot(slot);
 
@@ -121,6 +140,13 @@ public class MannequinEntity extends LivingEntity {
             }
             setItemSlot(slot, held.copy());
             if (!player.isCreative()) held.shrink(1);
+
+            if (!level().isClientSide) {
+                DesignDataRecord design = DesignAccessor.getDesignDataFromId(held.get(ModDataComponents.PATTERN_ID.get()));
+                if (design != null && design.type().equals("chest")) {
+                    setSlim(design.isSlim());
+                }
+            }
 
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
@@ -132,6 +158,9 @@ public class MannequinEntity extends LivingEntity {
                 ItemStack current = getItemBySlot(slot);
                 if (!current.isEmpty()) {
                     if (!player.getInventory().add(current)) player.drop(current, false);
+                    if (slot.equals(EquipmentSlot.CHEST)) {
+                        setSlim(false);
+                    }
                     setItemSlot(slot, ItemStack.EMPTY);
                     return InteractionResult.sidedSuccess(level().isClientSide());
                 }
@@ -153,7 +182,18 @@ public class MannequinEntity extends LivingEntity {
 
     public void cyclePose() {
         MannequinPose next = getMannequinPose().next();
-        entityData.set(POSE_ID, next.ordinal());
+        setPose(next);
+    }
+
+    public void setPose(MannequinPose pose) {
+        entityData.set(POSE_ID, pose.ordinal());
+    }
+
+    public boolean isSlim() {
+        return this.entityData.get(DATA_SLIM);
+    }
+    public void setSlim(boolean slim) {
+        this.entityData.set(DATA_SLIM, slim);
     }
 
     @Override
@@ -163,6 +203,7 @@ public class MannequinEntity extends LivingEntity {
             armorItems.set(i, ItemStack.parseOptional(registryAccess(), list.getCompound(i)));
         }
         entityData.set(POSE_ID, tag.getInt("PoseId"));
+        entityData.set(DATA_SLIM, tag.getBoolean("Slim"));
         facingYRot = tag.getFloat("FacingYRot");
         this.setYRot(facingYRot);
         this.yBodyRot = facingYRot;
@@ -178,11 +219,13 @@ public class MannequinEntity extends LivingEntity {
         tag.put("MannequinArmorItems", list);
         tag.putInt("PoseId", entityData.get(POSE_ID));
         tag.putFloat("FacingYRot", facingYRot);
+        tag.putBoolean("Slim", entityData.get(DATA_SLIM));
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(POSE_ID, 0);
+        builder.define(DATA_SLIM, false);
     }
 }

@@ -1,5 +1,6 @@
 package com.tailormade.tailor.fabric.client;
 
+import com.tailormade.tailor.client.ClientGeneralSetup;
 import com.tailormade.tailor.client.ClientScreenRegistry;
 import com.tailormade.tailor.registries.ModNetworking;
 import net.fabricmc.api.ClientModInitializer;
@@ -16,6 +17,7 @@ public class TailormadeFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         ModNetworking.registerClientReceivers();
         ClientRenderEvents.register();
+//        ClientGeneralSetup.init();
         ClientScreenRegistry.entries().forEach(entry ->
                 entry.registerTo(new ClientScreenRegistry.RegisterTarget() {
                     @Override

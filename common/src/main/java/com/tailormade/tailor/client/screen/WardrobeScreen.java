@@ -168,6 +168,7 @@ public class WardrobeScreen extends Screen {
             SkinLayerRenderLayer.setUnderwearPreview(new UnderwearSetting(selectedType, selectedColor));
         }
         MannequinStylePreviewHelper.setHideArmor(true);
+        MannequinStylePreviewHelper.setHideOverlays(true);
         SkinLayerRenderLayer.setIsForcePreview(true);
 
         float savedXRot = mc.player.getXRot();
@@ -196,6 +197,7 @@ public class WardrobeScreen extends Screen {
             mc.player.xRotO = savedXRotO;
             SkinLayerRenderLayer.clearPreview();
             MannequinStylePreviewHelper.setHideArmor(false);
+            MannequinStylePreviewHelper.setHideOverlays(false);
             SkinLayerRenderLayer.setIsForcePreview(false);
         }
     }
