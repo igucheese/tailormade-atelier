@@ -1,5 +1,6 @@
 package com.tailormade.tailor.entities.blockentities;
 
+import com.tailormade.tailor.data.DesignData;
 import com.tailormade.tailor.data.constants.MannequinPose;
 import com.tailormade.tailor.data.records.DesignDataRecord;
 import com.tailormade.tailor.entities.items.MannequinBatonItem;
@@ -8,9 +9,13 @@ import com.tailormade.tailor.network.payloads.SyncMannequinPayload;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.DesignAccessor;
 import dev.architectury.networking.NetworkManager;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -142,7 +147,10 @@ public class MannequinEntity extends LivingEntity {
             if (!player.isCreative()) held.shrink(1);
 
             if (!level().isClientSide) {
-                DesignDataRecord design = DesignAccessor.getDesignDataFromId(held.get(ModDataComponents.PATTERN_ID.get()));
+                String patternIdStr = held.get(ModDataComponents.PATTERN_ID.get());
+                if (patternIdStr == null || patternIdStr.isBlank()) return InteractionResult.sidedSuccess(level().isClientSide());
+                UUID patternId = UUID.fromString(patternIdStr);
+                DesignDataRecord design = DesignData.get((ServerLevel) level()).get(patternId);
                 if (design != null && design.type().equals("chest")) {
                     setSlim(design.isSlim());
                 }
@@ -158,7 +166,7 @@ public class MannequinEntity extends LivingEntity {
                 ItemStack current = getItemBySlot(slot);
                 if (!current.isEmpty()) {
                     if (!player.getInventory().add(current)) player.drop(current, false);
-                    if (slot.equals(EquipmentSlot.CHEST)) {
+                    if (!level().isClientSide && slot.equals(EquipmentSlot.CHEST)) {
                         setSlim(false);
                     }
                     setItemSlot(slot, ItemStack.EMPTY);
