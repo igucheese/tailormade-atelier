@@ -65,10 +65,10 @@ public class ManagerMenu extends AbstractContainerMenu {
 
     public ManagerMenu(int windowId, Inventory playerInv) {
         super(ModMenuTypes.MANAGER_MENU.get(), windowId);
+        this.player = playerInv.player;
         addBlockSlots();
         addPlayerInventory(playerInv);
         this.addDataSlots(tabData);
-        this.player = playerInv.player;
     }
 
     private void addBlockSlots() {

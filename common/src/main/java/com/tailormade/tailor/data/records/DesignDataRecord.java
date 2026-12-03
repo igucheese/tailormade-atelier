@@ -14,7 +14,7 @@ public record DesignDataRecord(
         UUID uuid,
         PixelData pixelData,
         List<LayerData> layers,
-        UUID userId,
+        UUID userId, // 型紙所有者。コピー等により可変。
         String name,
         String type,
         boolean isLocked,

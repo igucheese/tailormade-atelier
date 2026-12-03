@@ -45,9 +45,22 @@ public class SaveDesignPayloadHandler {
             ChatService.showMessage(player, Component.translatable("message.tailormade.pattern_manager.incompatible"), true);
             return;
         }
+        boolean isCopied = false;
+        boolean isExtracted = false;
+        boolean isImported = false;
+        if (stack.has(ModDataComponents.IS_COPIED.get()) && Boolean.TRUE.equals(stack.get(ModDataComponents.IS_COPIED.get()))) {
+            isCopied = true;
+        }
+        if (stack.has(ModDataComponents.IS_EXTRACTED.get()) && Boolean.TRUE.equals(stack.get(ModDataComponents.IS_EXTRACTED.get()))) {
+            isExtracted = true;
+        }
+        if (stack.has(ModDataComponents.IS_IMPORTED.get()) && Boolean.TRUE.equals(stack.get(ModDataComponents.IS_IMPORTED.get()))) {
+            isImported = true;
+        }
 
         // 名前
         String name = packet.name();
+        UUID designerId = null;
 
         // 既存データチェック
         if (stack.has(ModDataComponents.PATTERN_ID.get())) {
@@ -57,12 +70,16 @@ public class SaveDesignPayloadHandler {
                 if (name.isBlank()) {
                     name = savedDesign.name();
                 }
+                designerId = savedDesign.designerId();
                 if (savedDesign.isLocked() && !savedDesign.userId().equals(player.getUUID())) {
                     Tailormade.LOGGER.warn("SavePattern: ロックされた型紙を編集しようとしています");
                     ChatService.showMessage(player, Component.translatable("message.tailormade.pattern_manager.guarded"), true);
                     return;
                 }
             }
+        }
+        if (designerId == null) {
+            designerId = player.getUUID();
         }
 
         // 対応する型紙に変換する
@@ -84,7 +101,7 @@ public class SaveDesignPayloadHandler {
         if (!isValidSize) { return; }
 
         // 保存実行
-        DesignDataRecord newDesign = PatternDataSaver.saveDeign(level, patternStack, packet.pixelData(), packet.layers(), newPatternItem, player.getUUID(), name, packet.isSlim(), packet.isLocked(), packet.showOverlay());
+        DesignDataRecord newDesign = PatternDataSaver.saveDeign(level, patternStack, packet.pixelData(), packet.layers(), newPatternItem, player.getUUID(), name, designerId, isCopied, isExtracted, isImported, packet.isSlim(), packet.isLocked(), packet.showOverlay());
         if (newDesign != null) {
             player.containerMenu.broadcastChanges();
             ChatService.showMessage(player, Component.translatable("message.tailormade.pattern_manager.design_saved"), true);

@@ -751,6 +751,9 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         mc.player.xRotO = previewPitch;
 
         MannequinStylePreviewHelper.setHideVanillaArmor(true);
+        if (!this.showOverlay) {
+            MannequinStylePreviewHelper.setHideOverlays(true);
+        }
 
         try {
             Quaternionf pose = new Quaternionf()
@@ -774,6 +777,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
             mc.player.xRotO = savedXRotO;
             TailorArmorRenderLayer.clearPreviewOverride();
             MannequinStylePreviewHelper.setHideVanillaArmor(false);
+            MannequinStylePreviewHelper.setHideOverlays(false);
         }
     }
 
