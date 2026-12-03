@@ -34,9 +34,9 @@ public class DesignerMenu extends AbstractContainerMenu {
     }
     public DesignerMenu(int windowId, Inventory playerInv) {
         super(ModMenuTypes.DESIGNER_MENU.get(), windowId);
+        this.player = playerInv.player;
         addPatternSlots();
         addPlayerInventory(playerInv);
-        this.player = playerInv.player;
     }
 
     private void addPatternSlots() {

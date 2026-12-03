@@ -14,12 +14,13 @@ public record DesignDataRecord(
         UUID uuid,
         PixelData pixelData,
         List<LayerData> layers,
-        UUID userId,
+        UUID userId, // 型紙所有者。コピー等により可変。
         String name,
         String type,
         boolean isLocked,
         UUID designerId, // オリジナルのデザイナーUUID。不変。
-        boolean isSlim // 体型フラグ
+        boolean isSlim, // 体型フラグ
+        boolean showOverlay // 下のオリジナルスキンのオーバーレイ部分を表示するかどうか
 ) {
     public CompoundTag save() {
         CompoundTag nbt = new CompoundTag();
@@ -38,6 +39,7 @@ public record DesignDataRecord(
         nbt.putBoolean("isLocked", isLocked);
         nbt.putUUID("designerId", designerId);
         nbt.putBoolean("isSlim", isSlim);
+        nbt.putBoolean("showOverlay", showOverlay);
         return nbt;
     }
 
@@ -59,21 +61,22 @@ public record DesignDataRecord(
         boolean isLocked = nbt.contains("isLocked") ? nbt.getBoolean("isLocked") : false;
         UUID designerId = nbt.contains("designerId") ? nbt.getUUID("designerId") : userId;
         boolean isSlim = nbt.contains("isSlim") ? nbt.getBoolean("isSlim") : false;
+        boolean showOverlay = nbt.contains("showOverlay") ? nbt.getBoolean("showOverlay") : false;
 
-        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, isLocked, designerId, isSlim);
+        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, isLocked, designerId, isSlim, showOverlay);
     }
 
     public DesignDataRecord withLocked() {
-        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, true, designerId, isSlim);
+        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, true, designerId, isSlim, showOverlay);
     }
     public DesignDataRecord withUnlocked() {
-        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, false, designerId, isSlim);
+        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, false, designerId, isSlim, showOverlay);
     }
     public DesignDataRecord withName(String newName) {
-        return new DesignDataRecord(uuid, pixelData, layers, userId, newName, type, isLocked, designerId, isSlim);
+        return new DesignDataRecord(uuid, pixelData, layers, userId, newName, type, isLocked, designerId, isSlim, showOverlay);
     }
     public DesignDataRecord withOriginalDesigner(UUID designer) {
-        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, isLocked, designer, isSlim);
+        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, isLocked, designer, isSlim, showOverlay);
     }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, List<LayerData>> LAYERS_STREAM_CODEC =
@@ -90,6 +93,7 @@ public record DesignDataRecord(
                 buf.writeBoolean(info.isLocked());
                 buf.writeUUID(info.designerId());
                 buf.writeBoolean(info.isSlim());
+                buf.writeBoolean(info.showOverlay());
             },
             buf -> {
                 return new DesignDataRecord(
@@ -101,6 +105,7 @@ public record DesignDataRecord(
                         buf.readUtf(),
                         buf.readBoolean(),
                         buf.readUUID(),
+                        buf.readBoolean(),
                         buf.readBoolean()
                 );
             }

@@ -61,7 +61,8 @@ public final class DesignDataNbtImporter {
         PixelData pixelData = new PixelData(pixels);
 
         boolean isSlim = tag.contains("isSlim") ? tag.getBoolean("isSlim") : false;
+        boolean showOverlay = tag.contains("showOverlay") ? tag.getBoolean("showOverlay") : false;
 
-        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, isLocked, designerId, isSlim);
+        return new DesignDataRecord(uuid, pixelData, layers, userId, name, type, isLocked, designerId, isSlim, showOverlay);
     }
 }

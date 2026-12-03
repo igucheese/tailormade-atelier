@@ -34,15 +34,15 @@ public class PatternDataSaver {
         return true;
     }
 
-    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, boolean isSlim, boolean isLocked) {
-        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, designer, isSlim, isLocked);
+    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, boolean isSlim, boolean isLocked, boolean showOverlay) {
+        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, designer, isSlim, isLocked, showOverlay);
     }
 
-    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isSlim, boolean isLocked) {
-        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, originalDesigner, false, false, false, isSlim, isLocked);
+    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isSlim, boolean isLocked, boolean showOverlay) {
+        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, originalDesigner, false, false, false, isSlim, isLocked, showOverlay);
     }
 
-    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isCopied, boolean isExtracted, boolean isImported, boolean isSlim, boolean isLocked) {
+    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isCopied, boolean isExtracted, boolean isImported, boolean isSlim, boolean isLocked, boolean showOverlay) {
         try {
             int[] incomingPixels = pixelData.pixels();
 
@@ -63,7 +63,8 @@ public class PatternDataSaver {
                     type.getType(),
                     isLocked,
                     originalDesigner,
-                    isSlim
+                    isSlim,
+                    showOverlay
             );
             DesignData.get(level).addDesign(newDesign);
 
@@ -85,6 +86,7 @@ public class PatternDataSaver {
             if (isLocked) {
                 stack.set(ModDataComponents.IS_LOCKED.get(), true);
             }
+            stack.set(ModDataComponents.SHOW_OVERLAY.get(), showOverlay);
 
             return newDesign;
         } catch (Exception e) {
