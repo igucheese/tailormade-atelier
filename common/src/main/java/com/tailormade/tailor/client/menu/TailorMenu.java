@@ -66,9 +66,9 @@ public class TailorMenu extends AbstractContainerMenu {
     public TailorMenu(int windowId, Inventory playerInv, TailorBlockEntity be) {
         super(ModMenuTypes.TAILOR_MENU.get(), windowId);
         this.blockEntity = be;
+        this.player = playerInv.player;
         addBlockSlots();
         addPlayerInventory(playerInv);
-        this.player = playerInv.player;
     }
 
     private void addBlockSlots() {

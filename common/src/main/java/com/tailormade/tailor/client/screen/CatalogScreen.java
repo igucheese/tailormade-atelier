@@ -318,6 +318,9 @@ public class CatalogScreen extends Screen {
         mc.player.setXRot(previewPitch);
         mc.player.xRotO = previewPitch;
 
+        MannequinStylePreviewHelper.setHideVanillaArmor(true);
+        MannequinStylePreviewHelper.setHideOverlays(true);
+
         try {
             Quaternionf pose = new Quaternionf()
                     .rotateZ((float) Math.PI)
@@ -339,6 +342,8 @@ public class CatalogScreen extends Screen {
             mc.player.xRotO = savedXRotO;
             SkinLayerRenderLayer.clearPreview();
             MannequinStylePreviewHelper.setHideArmor(false);
+            MannequinStylePreviewHelper.setHideVanillaArmor(false);
+            MannequinStylePreviewHelper.setHideOverlays(false);
             SkinLayerRenderLayer.setIsForcePreview(false);
         }
     }

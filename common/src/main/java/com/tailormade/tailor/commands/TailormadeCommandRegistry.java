@@ -8,6 +8,7 @@ import com.tailormade.tailor.data.DesignData;
 import com.tailormade.tailor.data.PowderRoomSavedData;
 import com.tailormade.tailor.data.records.DesignDataRecord;
 import com.tailormade.tailor.network.payloads.SyncSkinLayerRemovePayload;
+import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.OldDataMerger;
 import com.tailormade.tailor.utils.files.TemplateConverter;
 import dev.architectury.networking.NetworkManager;
@@ -19,12 +20,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
+import java.util.UUID;
 
 public final class TailormadeCommandRegistry {
     private TailormadeCommandRegistry() {}
@@ -34,6 +38,11 @@ public final class TailormadeCommandRegistry {
                 .then(Commands.literal("skin")
                         .then(Commands.literal("delete")
                                 .executes(context -> deleteSkin(context.getSource()))
+                        )
+                )
+                .then(Commands.literal("inventory")
+                        .then(Commands.literal("update")
+                                .executes(context -> updateInventory(context.getSource()))
                         )
                 )
                 .then(Commands.literal("admin")
@@ -154,6 +163,33 @@ public final class TailormadeCommandRegistry {
         PowderRoomSavedData.get(level).removeSkinLayer(player.getUUID());
         NetworkManager.sendToPlayer(player, new SyncSkinLayerRemovePayload(player.getUUID()));
         source.sendSuccess(() -> Component.translatable("command.tailormade.skin.delete.done"), true);
+        return 1;
+    }
+
+    private static int updateInventory(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        ServerLevel level = player.serverLevel();
+        Inventory inv = player.getInventory();
+        int processed = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack stack = inv.getItem(i);
+            if (!stack.has(ModDataComponents.PATTERN_ID.get())) continue;
+            // データ取得
+            String id = stack.get(ModDataComponents.PATTERN_ID.get());
+            if (id == null || id.isBlank()) continue;
+            DesignDataRecord design = DesignData.get(level).get(UUID.fromString(id));
+            if (design == null) continue;
+            stack.set(ModDataComponents.OWNER_ID.get(), design.userId().toString());
+            if (design.isLocked()) {
+                stack.set(ModDataComponents.IS_LOCKED.get(), true);
+            }
+            if (design.showOverlay()) {
+                stack.set(ModDataComponents.SHOW_OVERLAY.get(), true);
+            }
+            processed++;
+        }
+        int finalProcessed = processed;
+        source.sendSuccess(() -> Component.translatable("command.tailormade.inventory.update.done", finalProcessed), true);
         return 1;
     }
 }
