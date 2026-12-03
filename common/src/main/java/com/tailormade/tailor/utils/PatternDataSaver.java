@@ -34,15 +34,15 @@ public class PatternDataSaver {
         return true;
     }
 
-    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, boolean isSlim) {
-        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, designer, isSlim);
+    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, boolean isSlim, boolean isLocked) {
+        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, designer, isSlim, isLocked);
     }
 
-    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isSlim) {
-        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, originalDesigner, false, false, false, isSlim);
+    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isSlim, boolean isLocked) {
+        return saveDeign(level, stack, pixelData, layers, patternItem, designer, patternName, originalDesigner, false, false, false, isSlim, isLocked);
     }
 
-    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isCopied, boolean isExtracted, boolean isImported, boolean isSlim) {
+    public static DesignDataRecord saveDeign(ServerLevel level, ItemStack stack, PixelData pixelData, List<LayerData> layers, PatternItem patternItem, UUID designer, String patternName, UUID originalDesigner, boolean isCopied, boolean isExtracted, boolean isImported, boolean isSlim, boolean isLocked) {
         try {
             int[] incomingPixels = pixelData.pixels();
 
@@ -61,13 +61,14 @@ public class PatternDataSaver {
                     designer,
                     patternName,
                     type.getType(),
-                    false,
+                    isLocked,
                     originalDesigner,
                     isSlim
             );
             DesignData.get(level).addDesign(newDesign);
 
             stack.set(ModDataComponents.PATTERN_ID.get(), newDesign.uuid().toString());
+            stack.set(ModDataComponents.OWNER_ID.get(), designer.toString());
             if (!patternName.isBlank()) {
                 stack.set(ModDataComponents.PATTERN_NAME.get(), patternName);
                 stack.set(DataComponents.CUSTOM_NAME, Component.literal(patternName));
@@ -80,6 +81,9 @@ public class PatternDataSaver {
             }
             if (isImported) {
                 stack.set(ModDataComponents.IS_IMPORTED.get(), true);
+            }
+            if (isLocked) {
+                stack.set(ModDataComponents.IS_LOCKED.get(), true);
             }
 
             return newDesign;
