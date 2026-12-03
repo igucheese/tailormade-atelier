@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BBB",
+    "   "
+  ],
+  "key": {
+    "A": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:iron_nugget" }
+  },
+  "result": {
+    "id": "tailormade:tailor_hanger",
+    "count": 1
+  }
+}
