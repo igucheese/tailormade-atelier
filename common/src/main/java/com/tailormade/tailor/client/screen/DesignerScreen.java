@@ -20,6 +20,7 @@ import com.tailormade.tailor.network.payloads.SaveDesignPayload;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.registries.ModItems;
 import com.tailormade.tailor.utils.DesignAccessor;
+import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import com.tailormade.tailor.utils.editor.ColorService;
 import com.tailormade.tailor.utils.editor.LayerService;
 import com.tailormade.tailor.utils.editor.LayerThumbnailManager;
@@ -100,6 +101,15 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
     private static final ResourceLocation PATTERN_TBN_BOOTS =
             ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/editor/pattern_select_btn_boots.png");
 
+    private static final ResourceLocation OPT_BTN_LOCK_UNLOCKED =
+            ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/editor/designer_gui_btn_lock_unlocked.png");
+    private static final ResourceLocation OPT_BTN_LOCK_LOCKED =
+            ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/editor/designer_gui_btn_lock_locked.png");
+    private static final ResourceLocation OPT_BTN_OVERLAY_SHOW =
+            ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/editor/designer_gui_btn_overlay_show.png");
+    private static final ResourceLocation OPT_BTN_OVERLAY_HIDE =
+            ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/editor/designer_gui_btn_overlay_hide.png");
+
     private static final int GUI_W = 384;
     private static final int GUI_H = 224;
     private static final int GUI_OFFSET_X = 64;
@@ -123,6 +133,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
     private static boolean IS_CONTROLLING_LAYER = false;
     private static final int SEG_BTN_X = 52;
     private static final int SEG_BTN_Y = 210;
+    private static final int OPT_BTN_X = 323;
+    private static final int OPT_BTN_Y = 203;
 
     private static final int RGB_Y_OFFSET = 4;  // エディタ下端からの距離
     private static final int RGB_BOX_W = 28;
@@ -185,6 +197,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
 
     private boolean isPatternSet = false;
     private boolean isSlim = false;
+    private boolean isLocked = false;
+    private boolean showOverlay = false;
     private boolean isGuideVisible = true;
 
     private long window;
@@ -328,7 +342,9 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         this.nameInput.setValue("");
         if (record != null) {
             this.nameInput.setValue(record.name());
-            isSlim = record.isSlim();
+            this.isSlim = record.isSlim();
+            this.isLocked = record.isLocked();
+            this.showOverlay = record.showOverlay();
         }
     }
 
@@ -346,6 +362,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         renderRgbLabels(g);
         renderToolabr(g);
         renderSegmentBar(g);
+        if (this.isPatternSet) renderOptionButtons(g);
         renderLayers(g);
         renderPopups(g, mouseX, mouseY, partialTick);
         setMouseCursor(mouseX, mouseY);
@@ -453,6 +470,22 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         }
         if (!isGuideVisible) {
             g.blit(SEG_BUTTON_N, x + 52, y + 1, 0, 0, 15, 7, 15, 7);
+        }
+    }
+
+    private void renderOptionButtons(GuiGraphics g) {
+        int x = this.leftPos + OPT_BTN_X;
+        int y = this.topPos + OPT_BTN_Y;
+
+        if (this.showOverlay) {
+            g.blit(OPT_BTN_OVERLAY_SHOW, x + 19, y, 0, 0, 32, 18, 32, 18);
+        } else {
+            g.blit(OPT_BTN_OVERLAY_HIDE, x + 19, y, 0, 0, 32, 18, 32, 18);
+        }
+        if (this.isLocked) {
+            g.blit(OPT_BTN_LOCK_LOCKED, x, y, 0, 0, 18, 18, 18, 18);
+        } else {
+            g.blit(OPT_BTN_LOCK_UNLOCKED, x, y, 0, 0, 18, 18, 18, 18);
         }
     }
 
@@ -717,6 +750,11 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         mc.player.setXRot(previewPitch);
         mc.player.xRotO = previewPitch;
 
+        MannequinStylePreviewHelper.setHideVanillaArmor(true);
+        if (!this.showOverlay) {
+            MannequinStylePreviewHelper.setHideOverlays(true);
+        }
+
         try {
             Quaternionf pose = new Quaternionf()
                     .rotateZ((float) Math.PI)
@@ -738,6 +776,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
             mc.player.setXRot(savedXRot);
             mc.player.xRotO = savedXRotO;
             TailorArmorRenderLayer.clearPreviewOverride();
+            MannequinStylePreviewHelper.setHideVanillaArmor(false);
+            MannequinStylePreviewHelper.setHideOverlays(false);
         }
     }
 
@@ -878,6 +918,14 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         }
         if (button == 0 && inSegmentButton(mx, my)) {
             mouseClickedOnSegBar(mx, my);
+            return true;
+        }
+        if (button == 0 && inOptBtnOverlay(mx, my) && this.isPatternSet) {
+            this.showOverlay = !this.showOverlay;
+            return true;
+        }
+        if (button == 0 && inOptBtnLock(mx, my) && this.isPatternSet) {
+            this.isLocked = !this.isLocked;
             return true;
         }
         if (button == 0 && inLayerAddButton(mx, my)) {
@@ -1386,6 +1434,13 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         return inBox(mx, my, leftPos + SEG_BTN_X, topPos + SEG_BTN_Y, 68, 9);
     }
 
+    private boolean inOptBtnOverlay(double mx, double my) {
+        return inBox(mx, my, leftPos + OPT_BTN_X + 19, topPos + OPT_BTN_Y, 32, 18);
+    }
+    private boolean inOptBtnLock(double mx, double my) {
+        return inBox(mx, my, leftPos + OPT_BTN_X, topPos + OPT_BTN_Y, 18, 18);
+    }
+
     private boolean inLayerAddButton(double mx, double my) {
         if (canvas == null) return false;
         int y = topPos + LAYER_BAR_Y - ((canvas.getLayers().size()) * 12);
@@ -1477,7 +1532,7 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
         List<LayerData> layerData = new ArrayList<>();
         for (int i = 0; i < layers.size(); i++) {
             layerData.add(
-                    LayerService.newLayer(i, i, new PixelData(layers.get(i).pixelData()), layers.get(i).isVisible())
+                    LayerService.newLayer(i, i, new PixelData(layers.get(i).pixelData()), layers.get(i).isVisible(), layers.get(i).alpha())
             );
         }
 
@@ -1488,7 +1543,9 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
                         new PixelData(canvas.getPixels()),
                         this.nameInput.getValue(),
                         layerData,
-                        isSlim
+                        this.isSlim,
+                        this.isLocked,
+                        this.showOverlay
                 )
         );
 

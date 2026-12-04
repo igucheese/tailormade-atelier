@@ -11,10 +11,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.io.IOException;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.tailormade.tailor.utils.DesignAccessor.getPixelDataFromId;
@@ -155,7 +153,7 @@ public class TailorTextureCompositor {
         return hash;
     }
 
-    private static PatternType equipmentSlotToPatternType(EquipmentSlot slot) {
+    public static PatternType equipmentSlotToPatternType(EquipmentSlot slot) {
         return switch (slot) {
             case HEAD  -> PatternType.HEAD;
             case CHEST -> PatternType.CHEST;
@@ -170,5 +168,12 @@ public class TailorTextureCompositor {
             dynamicTexture.close();
             dynamicTexture = null;
         }
+    }
+
+    public void dumpDebug(String name) {
+        try {
+            dynamicTexture.getPixels().writeToFile(
+                    Minecraft.getInstance().gameDirectory.toPath().resolve(name + ".png"));
+        } catch (IOException e) { e.printStackTrace(); }
     }
 }

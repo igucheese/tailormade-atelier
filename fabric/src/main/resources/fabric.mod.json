@@ -21,11 +21,17 @@
     ]
   },
   "accessWidener": "tailormade.accesswidener",
-  "mixins": [],
+  "mixins": [
+    "tailormade.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "minecraft": "${fabric_minecraft_version_range}",
     "java": ">=21",
     "architectury": "*"
+  },
+  "suggests": {
+    "cosmeticarmorreworkedforked": "*",
+    "cosmeticarmorreworked": "*"
   }
 }

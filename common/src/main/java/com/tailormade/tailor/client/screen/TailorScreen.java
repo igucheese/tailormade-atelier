@@ -4,12 +4,14 @@ import com.tailormade.tailor.client.menu.TailorMenu;
 import com.tailormade.tailor.client.renderer.TailorArmorRenderLayer;
 import com.tailormade.tailor.client.renderer.TailorTextureCompositor;
 import com.tailormade.tailor.data.constants.PatternType;
+import com.tailormade.tailor.data.records.DesignDataRecord;
 import com.tailormade.tailor.data.records.PixelData;
 import com.tailormade.tailor.entities.blockentities.TailorBlockEntity;
 import com.tailormade.tailor.entities.items.PatternItem;
 import com.tailormade.tailor.network.payloads.ConfirmTailorPayload;
 import com.tailormade.tailor.registries.ModDataComponents;
 import com.tailormade.tailor.utils.DyeCostCalculator;
+import com.tailormade.tailor.utils.MannequinStylePreviewHelper;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -29,6 +31,7 @@ import java.util.Map;
 
 import static com.tailormade.tailor.Tailormade.MODID;
 import static com.tailormade.tailor.client.menu.TailorMenu.*;
+import static com.tailormade.tailor.utils.DesignAccessor.getDesignDataFromId;
 import static com.tailormade.tailor.utils.DesignAccessor.getPixelDataFromId;
 
 public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
@@ -155,7 +158,9 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
         if (patternStack.isEmpty() || armorStack.isEmpty()) return;
         if (!(patternStack.getItem() instanceof PatternItem patternItem)) return;
 
-        PixelData pd = getPixelDataFromId(patternStack.get(ModDataComponents.PATTERN_ID.get()));
+        DesignDataRecord design = getDesignDataFromId(patternStack.get(ModDataComponents.PATTERN_ID.get()));
+        if (design == null) return;
+        PixelData pd = design.pixelData();
         if (pd == null) return;
 
         Map<PatternType, int[]> pixelMap = new EnumMap<>(PatternType.class);
@@ -165,6 +170,11 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
         ResourceLocation previewTex = previewCompositor.composeForPreview(pixelMap);
         if (previewTex != null) {
             TailorArmorRenderLayer.setPreviewOverride(previewTex);
+        }
+
+        MannequinStylePreviewHelper.setHideVanillaArmor(true);
+        if (!Boolean.TRUE.equals(design.showOverlay())) {
+            MannequinStylePreviewHelper.setHideOverlays(true);
         }
 
         try {
@@ -182,6 +192,8 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
             );
         } finally {
             TailorArmorRenderLayer.clearPreviewOverride();
+            MannequinStylePreviewHelper.setHideVanillaArmor(false);
+            MannequinStylePreviewHelper.setHideOverlays(false);
         }
     }
 

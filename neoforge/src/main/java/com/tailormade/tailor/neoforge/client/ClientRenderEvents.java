@@ -26,9 +26,12 @@ public class ClientRenderEvents {
 
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModBlockEntities.MANNEQUIN.get(), MannequinRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.PLACED_ARMOR_ENTITY.get(), PlacedArmorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.HANGER_BLOCK_ENTITY.get(), HangerArmorRenderer::new);
     }
 
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MannequinModel.LAYER_LOCATION, MannequinModel::createBodyLayer);
+        event.registerLayerDefinition(MannequinModel.LAYER_LOCATION_SLIM, MannequinModel::createSlimBodyLayer);
     }
 }

@@ -2,6 +2,7 @@ package com.tailormade.tailor.registries;
 
 import com.tailormade.tailor.data.constants.PatternType;
 import com.tailormade.tailor.entities.items.CatalogBookItem;
+import com.tailormade.tailor.entities.items.MannequinBatonItem;
 import com.tailormade.tailor.entities.items.PatternItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -31,6 +32,9 @@ public class ModItems {
 
     public static final RegistrySupplier<Item> BLEACH = ITEMS.register("bleach", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<BlockItem> MANNEQUIN_ITEM = ITEMS.register("mannequin", () -> new BlockItem(MANNEQUIN.get(), new Item.Properties()));
+    public static final RegistrySupplier<MannequinBatonItem> MANNEQUIN_BATON = ITEMS.register("mannequin_baton", () -> new MannequinBatonItem(new Item.Properties()));
     public static final RegistrySupplier<BlockItem> SHOWCASE_ITEM = ITEMS.register("showcase", () -> new BlockItem(SHOWCASE.get(), new Item.Properties()));
     public static final RegistrySupplier<CatalogBookItem> CATALOG_BOOK = ITEMS.register("catalog_book", () -> new CatalogBookItem(new Item.Properties()));
+
+    public static final RegistrySupplier<BlockItem> HANGER_ITEM = ITEMS.register("tailor_hanger", () -> new BlockItem(HANGER.get(), new Item.Properties()));
 }
