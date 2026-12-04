@@ -12,6 +12,13 @@ loom {
     accessWidenerPath = project(":common").loom.accessWidenerPath
 }
 
+repositories {
+    maven {
+        url "https://cursemaven.com"
+    }
+}
+
+
 configurations {
     configureEach {
         resolutionStrategy {
@@ -41,6 +48,9 @@ dependencies {
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowCommon project(path: ':common', configuration: 'transformProductionFabric')
+
+    // Cosmetic Armor Reworked 対応
+    modCompileOnly "curse.maven:cosmetic-armor-reworked-forked-1434118:7685854"
 }
 
 sourceSets {
