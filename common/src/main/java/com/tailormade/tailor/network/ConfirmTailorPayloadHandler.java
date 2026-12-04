@@ -62,10 +62,11 @@ public class ConfirmTailorPayloadHandler {
         boolean hasPixelData = true;
         PixelData pixelData = null;
         String id = patternStack.get(ModDataComponents.PATTERN_ID.get());
+        DesignDataRecord design = null;
         if (id == null) {
             hasPixelData = false;
         } else {
-            DesignDataRecord design = DesignData.get(player.serverLevel()).get(UUID.fromString(id));
+            design = DesignData.get(player.serverLevel()).get(UUID.fromString(id));
             pixelData = design != null ? design.pixelData() : null;
             if (design != null && design.isLocked() && !design.userId().equals(player.getUUID())) {
                 logWarn(player, "使用できない型紙です");
@@ -129,11 +130,17 @@ public class ConfirmTailorPayloadHandler {
             }
         }
         List<Component> flavorTexts = new ArrayList<>();
+        if (!design.name().isBlank()) {
+            flavorTexts.add(Component.translatable("item.tailormade.tailored.design", design.name()).withStyle(ChatFormatting.GRAY));
+        }
         if (tailorName != null && !tailorName.isBlank()) {
             flavorTexts.add(Component.translatable("item.tailormade.tailored.tailor", tailorName).withStyle(ChatFormatting.GRAY));
         }
         if (thisSerial != null && !thisSerial.isBlank()) {
             flavorTexts.add(Component.translatable("item.tailormade.tailored.serial", thisSerial).withStyle(ChatFormatting.GRAY));
+        }
+        if (design.showOverlay()) {
+            flavorTexts.add(Component.translatable("item.tailormade.pattern.description.overlay.show").withStyle(ChatFormatting.GRAY));
         }
         armorStack.set(DataComponents.LORE, new ItemLore(flavorTexts));
 

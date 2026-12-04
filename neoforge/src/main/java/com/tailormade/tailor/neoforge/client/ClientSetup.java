@@ -6,6 +6,8 @@ import com.tailormade.tailor.client.screen.BleachScreen;
 import com.tailormade.tailor.client.screen.DesignerScreen;
 import com.tailormade.tailor.client.screen.ManagerScreen;
 import com.tailormade.tailor.client.screen.TailorScreen;
+import com.tailormade.tailor.compat.CosmeticArmorCompat;
+import com.tailormade.tailor.neoforge.compat.CosmeticArmorProvider;
 import com.tailormade.tailor.registries.ModMenuTypes;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
@@ -14,6 +16,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -51,6 +54,8 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-//        ClientGeneralSetup.init();
+        if (ModList.get().isLoaded("cosmeticarmorreworked")) {
+            CosmeticArmorCompat.setProvider(CosmeticArmorProvider::get);
+        }
     }
 }

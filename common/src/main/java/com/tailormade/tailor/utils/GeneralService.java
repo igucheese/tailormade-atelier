@@ -1,5 +1,6 @@
 package com.tailormade.tailor.utils;
 
+import com.tailormade.tailor.compat.CosmeticArmorCompat;
 import com.tailormade.tailor.data.constants.PatternType;
 import com.tailormade.tailor.data.records.GlobalPlayer;
 import com.tailormade.tailor.data.records.PixelData;
@@ -32,8 +33,13 @@ public class GeneralService {
         return new GlobalPlayer(uuid, name);
     }
 
+    private static ItemStack getVisibleStack(AbstractClientPlayer player, EquipmentSlot slot) {
+        ItemStack cosmetic = CosmeticArmorCompat.getCosmeticStack(player, slot);
+        return cosmetic.isEmpty() ? player.getItemBySlot(slot) : cosmetic;
+    }
+
     public static boolean hasTailored(AbstractClientPlayer player, EquipmentSlot slot) {
-        ItemStack stack = player.getItemBySlot(slot);
+        ItemStack stack = getVisibleStack(player, slot);
         if (stack.isEmpty()) return false;
         String patternId = stack.get(ModDataComponents.PATTERN_ID.get());
         if (patternId == null || patternId.isBlank()) return false;
