@@ -25,10 +25,26 @@ public abstract class PlayerRendererMixin {
             m.rightSleeve.visible = false;
             m.leftPants.visible = false;
             m.rightPants.visible = false;
+
+            m.leftArm.visible = true;
+            m.rightArm.visible = true;
+            m.leftLeg.visible = true;
+            m.rightLeg.visible = true;
         }
 
         // if (hasTailored(player, EquipmentSlot.HEAD))  m.hat.visible = false; // 一旦頭部分はオーバーレイも表示にしておく…髪の表現とかあるし！
-        if (hasTailored(player, EquipmentSlot.CHEST)) { m.jacket.visible = false; m.leftSleeve.visible = false; m.rightSleeve.visible = false; }
-        if (hasTailored(player, EquipmentSlot.LEGS))  { m.leftPants.visible = false; m.rightPants.visible = false; }
+        if (hasTailored(player, EquipmentSlot.CHEST)) {
+            m.jacket.visible = false;
+            m.leftSleeve.visible = false;
+            m.rightSleeve.visible = false;
+            m.leftArm.visible = true;
+            m.rightArm.visible = true;
+        }
+        if (hasTailored(player, EquipmentSlot.LEGS))  {
+            m.leftPants.visible = false;
+            m.rightPants.visible = false;
+            m.leftLeg.visible = true;
+            m.rightLeg.visible = true;
+        }
     }
 }
