@@ -22,7 +22,8 @@
   },
   "accessWidener": "tailormade.accesswidener",
   "mixins": [
-    "tailormade.mixins.json"
+    "tailormade.mixins.json",
+    "tailormade-fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
