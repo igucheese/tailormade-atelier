@@ -6,7 +6,8 @@
   "mixins": [],
   "client": [
     "PlayerRendererMixin",
-    "LivingEntityRendererMixin"
+    "LivingEntityRendererMixin",
+    "IaCompatHumanoidArmorLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
