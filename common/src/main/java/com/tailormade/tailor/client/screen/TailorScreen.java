@@ -1,6 +1,7 @@
 package com.tailormade.tailor.client.screen;
 
 import com.tailormade.tailor.client.menu.TailorMenu;
+import com.tailormade.tailor.client.renderer.SkinLayerRenderLayer;
 import com.tailormade.tailor.client.renderer.TailorArmorRenderLayer;
 import com.tailormade.tailor.client.renderer.TailorTextureCompositor;
 import com.tailormade.tailor.data.constants.PatternType;
@@ -173,7 +174,8 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
         }
 
         MannequinStylePreviewHelper.setHideVanillaArmor(true);
-        if (!Boolean.TRUE.equals(design.showOverlay())) {
+        SkinLayerRenderLayer.setIsForcePreview(true);
+        if (!design.showOverlay()) {
             MannequinStylePreviewHelper.setHideOverlays(true);
         }
 
@@ -192,6 +194,7 @@ public class TailorScreen extends AbstractContainerScreen<TailorMenu> {
             );
         } finally {
             TailorArmorRenderLayer.clearPreviewOverride();
+            SkinLayerRenderLayer.setIsForcePreview(false);
             MannequinStylePreviewHelper.setHideVanillaArmor(false);
             MannequinStylePreviewHelper.setHideOverlays(false);
         }
